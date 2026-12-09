@@ -90,7 +90,7 @@ export function Hero() {
           </div>
 
           <div className="fade-in lg:col-span-5" style={d(150)}>
-            <div className="surface relative aspect-square w-full rounded-[28px] p-5 sm:p-6">
+            <div className="surface relative mx-auto aspect-square w-full max-w-[520px] rounded-[28px] p-5 sm:p-6 lg:max-w-none">
               <div className="mb-2 flex items-center justify-between gap-3 whitespace-nowrap font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper-mute">
                 <span>MSc thesis<span className="hidden sm:inline"> · illustrative</span></span>
                 <span className="text-paper-dim">SWE-bench Lite</span>

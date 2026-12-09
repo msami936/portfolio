@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muhammad Sami — Portfolio
 
-## Getting Started
+Personal portfolio for **Muhammad Sami**, Software Engineer and MSc Computer Science student at the University of Helsinki, focused on full-stack engineering and AI engineering (LLM agents, RAG, multi-agent systems).
 
-First, run the development server:
+Built with **Next.js 16 (App Router, Turbopack)**, **React 19**, **TypeScript**, **Tailwind CSS 4**, **Motion** and **lucide-react**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Design
+
+- **Dark editorial theme**: warm near-black surfaces, off-white type, a single ember accent and a cool signal blue for data visuals.
+- **Typography**: Geist (UI), Geist Mono (metadata), Instrument Serif italic (editorial accents), all self-hosted via `next/font`.
+- **Hero visual**: a canvas animation of eight LLM agents morphing between *centralized* and *peer-to-peer* coordination, the two architectures compared in the MSc thesis. It pauses offscreen and renders statically for reduced-motion users.
+- **Project imagery**: hand-built SVG architecture diagrams instead of stock screenshots.
+- **Motion**: CSS-only load reveal for the hero (no hydration wait, good LCP), Motion scroll reveals, a magnetic CTA, a cursor-following spotlight on cards, and a shared-layout nav pill. All of it respects `prefers-reduced-motion`.
+
+## Project structure
+
+```
+src/
+  app/                 layout, page, metadata routes (sitemap, robots, OG image, manifest, icon), 404, error
+  content/site.ts      ← ALL portfolio content lives here
+  components/
+    layout/            nav (client), footer
+    sections/          hero, about, expertise, experience, projects, research, recognition, contact
+    ui/                primitives, button, reveal, magnetic, spotlight card, brand icons
+    visuals/           agent-graph (canvas, client), project-visuals (SVG, server)
+  lib/structured-data.ts   schema.org Person JSON-LD
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sections are Server Components. Only the interactive pieces (nav, hero canvas, reveal and hover effects, contact form) ship client JavaScript. Every route is statically prerendered.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Updating content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit **`src/content/site.ts`**. Search it for `TODO` to find the values that still need confirming:
 
-## Learn More
+| What | Where |
+| --- | --- |
+| Domain for canonical URL, sitemap and OG | `site.url` |
+| Resume PDF | put the file at `public/resume.pdf` |
+| Email (currently the address on your CV) | `profile.email` |
+| Availability badge (set `null` to hide) | `profile.availability` |
+| Your contribution to the Nopea hackathon project | `moreProjects` → `nopea.contribution` |
+| Community role descriptions | `community` |
+| Publications, once public | `research.publications` |
+| Profile photo (optional) | `profile.photo` |
 
-To learn more about Next.js, take a look at the following resources:
+## Develop
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run build && npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy (Vercel)
 
-## Deploy on Vercel
+1. Push to GitHub (already done: `msami936/portfolio`).
+2. At [vercel.com/new](https://vercel.com/new), import the repository. The framework is detected automatically, so no settings are needed.
+3. Add your custom domain in Vercel and set the same value as `site.url` in `src/content/site.ts`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contact form
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The form needs no backend. It validates input and opens the visitor's email app with the message pre-filled, so nothing is stored. To switch to a hosted service (Formspree, Resend and so on), replace `onSubmit` in `src/components/sections/contact-form.tsx`.
