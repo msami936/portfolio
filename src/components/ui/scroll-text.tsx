@@ -1,49 +1,39 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useRef } from "react";
-
-function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
-  // Interpolates colour from the muted text tone (AA contrast) up to full ink,
-  // rather than fading opacity, so every word stays readable at every moment.
-  const lit = useTransform(progress, range, [0, 100]);
-  const y = useTransform(progress, range, [6, 0]);
-  return (
-    <motion.span
-      style={{ "--lit": lit, y } as never}
-      className="inline-block text-[color-mix(in_srgb,var(--paper)_calc(var(--lit)*1%),var(--paper-mute))] will-change-transform"
-    >
-      {children}
-    </motion.span>
-  );
-}
+import { motion, useReducedMotion, useScroll } from "motion/react";
+import { useRef, type CSSProperties } from "react";
 
 /**
  * Paragraph whose words brighten one after another as it scrolls through the
- * viewport. A visually hidden copy carries the text for screen readers; the
- * animated words are aria-hidden. Reduced-motion users see it fully lit.
+ * viewport. Scroll progress is written to ONE CSS variable (--p) on the
+ * paragraph; each word derives its own brightness from it in CSS (see
+ * .scroll-word in globals.css), so there is no per-word JS or layer.
+ * Colour goes from the muted tone (AA contrast) to full ink rather than fading
+ * opacity, so every word stays readable. A visually hidden copy carries the
+ * text for screen readers; reduced-motion users see it fully lit.
  */
 export function ScrollText({ text, className = "" }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.88", "end 0.55"] });
   const words = text.split(" ");
+  // Each word lights over a window of --w; starts are spread so the last word
+  // finishes exactly when progress reaches 1.
+  const w = Math.min(1, 2.5 / words.length);
+  const step = words.length > 1 ? (1 - w) / (words.length - 1) : 0;
 
   if (reduce) return <p className={className}>{text}</p>;
 
   return (
-    <p ref={ref} className={className}>
+    <motion.p ref={ref} className={className} style={{ "--p": scrollYProgress, "--w": w } as never}>
       <span className="sr-only">{text}</span>
-      {words.map((w, i) => {
-        const start = i / words.length;
-        return (
-          <span key={i} aria-hidden>
-            <Word progress={scrollYProgress} range={[start, Math.min(1, start + 2.5 / words.length)]}>
-              {w}
-            </Word>{" "}
-          </span>
-        );
-      })}
-    </p>
+      {words.map((w, i) => (
+        <span key={i} aria-hidden>
+          <span className="scroll-word" style={{ "--s": i * step } as CSSProperties}>
+            {w}
+          </span>{" "}
+        </span>
+      ))}
+    </motion.p>
   );
 }

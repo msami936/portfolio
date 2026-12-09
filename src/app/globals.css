@@ -92,12 +92,15 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-pulse-dot: pulse-dot 2.4s var(--ease-out-expo) infinite;
 
+  /* Load reveals start at 0.01, not 0: Chrome skips text first painted at
+     opacity 0 for LCP and only records it at the next main-thread repaint
+     (seconds later), which inflated LCP. 0.01 is visually identical. */
   @keyframes rise {
-    from { opacity: 0; transform: translateY(0.5em); }
+    from { opacity: 0.01; transform: translateY(0.5em); }
     to { opacity: 1; transform: none; }
   }
   @keyframes fade {
-    from { opacity: 0; }
+    from { opacity: 0.01; }
     to { opacity: 1; }
   }
   @keyframes pulse-dot {
@@ -253,4 +256,12 @@ html.menu-open body {
 .logo:hover .logo-orbit,
 a:focus-visible .logo-orbit {
   transform: rotate(180deg);
+}
+
+/* ── ScrollText words: brightness derived from the paragraph's --p ─────────── */
+.scroll-word {
+  --lit: clamp(0, (var(--p, 0) - var(--s, 0)) / var(--w, 1), 1);
+  display: inline-block;
+  color: color-mix(in srgb, var(--paper) calc(var(--lit) * 100%), var(--paper-mute));
+  transform: translateY(calc((1 - var(--lit)) * 6px));
 }
