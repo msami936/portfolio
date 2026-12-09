@@ -20,7 +20,9 @@ const description =
   "Software Engineer and MSc Computer Science student at the University of Helsinki. Full-stack engineering (React, Next.js, Node.js, Python, Laravel) and AI engineering research on LLMs, RAG and multi-agent systems.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  // Origin only: Next adds basePath to file-based metadata (icons, OG image)
+  // itself, so a base with a path would double it.
+  metadataBase: new URL(new URL(site.url).origin),
   title: { default: title, template: `%s — ${profile.name}` },
   description,
   applicationName: `${profile.name} Portfolio`,
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     "Helsinki",
     "Finland",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: `${site.url}/` },
   openGraph: {
     type: "profile",
     locale: site.locale,

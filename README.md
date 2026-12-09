@@ -51,11 +51,27 @@ npm run lint
 npm run build && npm start
 ```
 
-## Deploy (Vercel)
+## Deploy (GitHub Pages)
 
-1. Push to GitHub (already done: `msami936/portfolio`).
-2. At [vercel.com/new](https://vercel.com/new), import the repository. The framework is detected automatically, so no settings are needed.
-3. Add your custom domain in Vercel and set the same value as `site.url` in `src/content/site.ts`.
+Every push to `master` builds a static export and publishes it to
+**https://msami936.github.io/portfolio/** via `.github/workflows/deploy.yml`.
+
+Build the same export locally:
+
+```bash
+STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH=/portfolio npm run build   # output in out/
+```
+
+**When you get a custom domain**
+
+1. In `.github/workflows/deploy.yml` set `NEXT_PUBLIC_BASE_PATH: ""` and
+   `NEXT_PUBLIC_SITE_URL: https://your-domain`.
+2. Add the domain under the repo's *Settings → Pages → Custom domain* and create
+   the DNS records GitHub shows you.
+3. Push. Canonical URL, sitemap, robots and social preview URLs follow automatically.
+
+The share images are static files (`src/app/opengraph-image.png`,
+`twitter-image.png`); replace them if your name, role or tagline changes.
 
 ## Contact form
 

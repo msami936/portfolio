@@ -16,7 +16,9 @@ export type LinkSet = {
 
 export const site = {
   /** Production URL — used for canonical links, sitemap and Open Graph. */
-  url: "https://muhammadsami.dev", // TODO: replace with your real domain once deployed
+  // Public URL of the site. Set NEXT_PUBLIC_SITE_URL when deploying; when you get
+  // a custom domain, change the value in .github/workflows/deploy.yml (or here).
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://msami936.github.io/portfolio",
   locale: "en_US",
 };
 
@@ -28,7 +30,7 @@ export const profile = {
   // Shown as a live indicator in the hero. Set to null to hide.
   availability: "Open to full-time roles",
   email: "muhammad.sami@helsinki.fi", // TODO: swap for a personal professional email if preferred
-  resume: "/resume.pdf", // TODO: add your CV as public/resume.pdf
+  resume: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/resume.pdf`, // TODO: add your CV as public/resume.pdf
   links: {
     github: "https://github.com/msami936",
     linkedin: "https://www.linkedin.com/in/muhammad-sami-ai/",
