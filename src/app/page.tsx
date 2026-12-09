@@ -1,11 +1,17 @@
-import { Container } from "@/components/ui/primitives";
+import { Nav } from "@/components/layout/nav";
+import { Hero } from "@/components/sections/hero";
+import { About } from "@/components/sections/about";
+import { Expertise } from "@/components/sections/expertise";
 
 export default function Home() {
   return (
-    <main id="main">
-      <Container className="py-32">
-        <p className="eyebrow">Portfolio — in progress</p>
-      </Container>
-    </main>
+    <>
+      <Nav />
+      <main id="main">
+        <Hero />
+        <About />
+        <Expertise />
+      </main>
+    </>
   );
 }

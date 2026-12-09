@@ -27,6 +27,14 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-pulse-dot: pulse-dot 2.4s var(--ease-out-expo) infinite;
 
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(0.6em); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
   @keyframes pulse-dot {
     0% { box-shadow: 0 0 0 0 rgb(126 224 184 / 0.55); }
     70% { box-shadow: 0 0 0 8px rgb(126 224 184 / 0); }
@@ -104,6 +112,17 @@
     );
   }
   .spotlight:hover::before { opacity: 1; }
+
+  /* CSS-only load reveal: content is in the HTML immediately (good for LCP)
+     and animates without waiting for hydration. Stagger with --d. */
+  .rise {
+    animation: rise 1s var(--ease-out-expo) both;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+  .fade-in {
+    animation: fade 1.4s var(--ease-out-expo) both;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
 
   .grain {
     pointer-events: none;
