@@ -6,7 +6,7 @@ Built with **Next.js 16 (App Router, Turbopack)**, **React 19**, **TypeScript**,
 
 ## Design
 
-- **Dark and light themes**: warm near-black or paper-white surfaces, a single ember accent and a cool signal blue for data visuals. The site follows the visitor's OS setting until they pick a theme with the toggle in the nav; the choice is saved. An inline script applies the theme before first paint, so there's no flash. All colours are CSS variables in `src/app/globals.css` (`:root` for dark, `[data-theme="light"]` for light), and the canvas and SVG diagrams read the same tokens.
+- **Dark and light themes**: warm near-black or paper-white surfaces, a single ember accent and a cool signal blue for data visuals. The site defaults to dark; visitors can switch to light with the toggle in the nav, and the choice is saved. An inline script applies the theme before first paint, so there's no flash. All colours are CSS variables in `src/app/globals.css` (`:root` for dark, `[data-theme="light"]` for light), and the canvas and SVG diagrams read the same tokens.
 - **Typography**: Geist (UI), Geist Mono (metadata), Instrument Serif italic (editorial accents), all self-hosted via `next/font`.
 - **Hero visual**: a canvas animation of eight LLM agents morphing between *centralized* and *peer-to-peer* coordination, the two architectures compared in the MSc thesis. It pauses offscreen and renders statically for reduced-motion users.
 - **Project imagery**: hand-built SVG architecture diagrams instead of stock screenshots.
@@ -38,7 +38,6 @@ Edit **`src/content/site.ts`**. Search it for `TODO` to find the values that sti
 | Resume PDF | put the file at `public/resume.pdf` |
 | Email (currently the address on your CV) | `profile.email` |
 | Availability badge (set `null` to hide) | `profile.availability` |
-| Your contribution to the Nopea hackathon project | `moreProjects` → `nopea.contribution` |
 | Community role descriptions | `community` |
 | Publications, once public | `research.publications` |
 | Profile photo (optional) | `profile.photo` |

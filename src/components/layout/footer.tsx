@@ -1,14 +1,15 @@
 import { ArrowUp } from "lucide-react";
 import { nav, profile } from "@/content/site";
 import { Container } from "@/components/ui/primitives";
+import { Logo } from "@/components/ui/logo";
 
 export function Footer() {
   return (
     <footer className="border-t border-line py-10">
       <Container className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm text-paper">{profile.name}</p>
-          <p className="mt-1 text-sm text-paper-mute">Software Engineer · AI Engineer · {profile.location}</p>
+          <Logo id="logo-footer" />
+          <p className="mt-3 text-sm text-paper-mute">{profile.location}</p>
         </div>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-paper-mute">

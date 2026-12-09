@@ -21,8 +21,21 @@ export default function Image() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 24, color: "#a8a6a1" }}>
-          <div style={{ width: 12, height: 12, borderRadius: 12, background: "#ff8a4c" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 24, color: "#a8a6a1" }}>
+          <svg width="56" height="56" viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="t" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#ffa36b" />
+                <stop offset="0.55" stopColor="#ff7a3d" />
+                <stop offset="1" stopColor="#d9481a" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#t)" />
+            <path d="M 8.11 13.13 A 8.4 8.4 0 0 1 23.42 12.06" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+            <path d="M 23.42 19.94 A 8.4 8.4 0 0 1 8.11 18.87" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+            <circle cx="24.4" cy="16" r="2" fill="#fff" />
+            <circle cx="16" cy="16" r="3.4" fill="#fff" />
+          </svg>
           {profile.location} · {profile.availability ?? "Software Engineer"}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

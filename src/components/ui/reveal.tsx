@@ -13,7 +13,12 @@ type RevealProps = HTMLMotionProps<"div"> & {
  */
 export function Reveal({ delay = 0, y = 18, children, ...rest }: RevealProps) {
   const reduce = useReducedMotion();
-  if (reduce) return <motion.div {...rest}>{children}</motion.div>;
+  if (reduce) {
+    // Drop any animation props: content is simply shown.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { initial, whileInView, animate, transition, viewport, ...still } = rest;
+    return <motion.div {...still}>{children}</motion.div>;
+  }
   return (
     <motion.div
       initial={{ opacity: 0, y }}

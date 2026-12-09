@@ -8,16 +8,7 @@ import type { Theme } from "@/lib/theme";
 function subscribe(onChange: () => void) {
   const mo = new MutationObserver(onChange);
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  // Follow the OS setting live until the visitor picks a theme explicitly.
-  const mq = matchMedia("(prefers-color-scheme: light)");
-  const onSystem = () => {
-    if (!localStorage.getItem("theme")) document.documentElement.dataset.theme = mq.matches ? "light" : "dark";
-  };
-  mq.addEventListener("change", onSystem);
-  return () => {
-    mo.disconnect();
-    mq.removeEventListener("change", onSystem);
-  };
+  return () => mo.disconnect();
 }
 
 const getTheme = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");

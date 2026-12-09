@@ -4,6 +4,7 @@ import { highlights, profile } from "@/content/site";
 import { AgentGraph } from "@/components/visuals/agent-graph";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/primitives";
+import { RotatingWords } from "@/components/ui/rotating-words";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 
 const d = (ms: number) => ({ "--d": ms }) as CSSProperties;
@@ -37,13 +38,23 @@ export function Hero() {
 
             <h1
               id="hero-title"
-              className="mt-7 text-balance text-[clamp(2.5rem,5vw,4.35rem)] font-medium leading-[1] tracking-[-0.045em]"
+              className="mt-7 text-balance text-[clamp(2.3rem,5vw,4.35rem)] font-medium leading-[1.02] tracking-[-0.045em]"
             >
-              <span className="rise block" style={d(60)}>{words.lead}</span>
-              <span className="rise block" style={d(130)}>
-                <span className="font-serif text-[1.1em] font-normal italic tracking-[-0.015em] text-ember-soft">{words.accent}</span>
+              <span className="sr-only">
+                {words.lead} {words.accent[0]} {words.tail}
               </span>
-              <span className="rise block text-paper-dim" style={d(200)}>{words.tail}</span>
+              <span aria-hidden className="rise block" style={d(60)}>
+                {words.lead}
+              </span>
+              <span aria-hidden className="rise block" style={d(130)}>
+                <RotatingWords
+                  words={words.accent}
+                  className="bg-gradient-to-r from-ember via-ember-soft to-ember bg-clip-text font-serif text-[1.1em] font-normal italic tracking-[-0.015em] text-transparent"
+                />
+              </span>
+              <span aria-hidden className="rise block text-paper-dim" style={d(200)}>
+                {words.tail}
+              </span>
             </h1>
 
             <p className="rise mt-8 max-w-xl text-pretty text-[1.075rem] leading-relaxed text-paper-dim" style={d(280)}>

@@ -37,9 +37,12 @@ export const profile = {
   // TODO (optional): add a profile photo at public/profile.jpg and set the path here.
   photo: null as string | null,
   headline: {
-    lead: "I build reliable software",
-    accent: "and research the AI agents",
-    tail: "that will help write it.",
+    lead: "Software engineer building",
+    // The accent rotates through these. The first is the default, is used in
+    // the accessible sentence, and must be the widest phrase: a later phrase
+    // that paints larger would register as a new (late) LCP element.
+    accent: ["LLM-powered products", "intelligent systems", "multi-agent AI", "scalable platforms"],
+    tail: "that ship to production.",
   },
   summary:
     "I'm Muhammad Sami, a Software Engineer and Computer Science Master's student at the University of Helsinki. I build scalable software products and explore the intersection of AI, LLMs, and intelligent autonomous systems.",
@@ -140,7 +143,7 @@ export const featuredProjects: Project[] = [
     slug: "ai-agents-for-software-engineering",
     title: "AI Agents for Software Engineering",
     kicker: "MSc thesis research",
-    status: "Ongoing · 2026",
+    status: "Aug — Dec 2026",
     problem:
       "Multi-agent LLM coding systems are growing fast, but there is little controlled evidence on how the agents should coordinate: through a central orchestrator, or as peers.",
     solution:
@@ -190,7 +193,7 @@ export const featuredProjects: Project[] = [
     contribution: "Built as part of a hackathon team.",
     stack: ["Python", "TypeScript", "Next.js", "FastAPI", "Gemini", "MCP", "SQLite FTS5", "OpenTelemetry"],
     points: ["30/30 demo orders completed", "29/29 adversarial attacks refused", "Policy rules the agent cannot loosen itself"],
-    links: { live: "https://aimoassist.com" },
+    links: {},
     visual: "aimo",
   },
 ];
@@ -204,7 +207,7 @@ export const moreProjects: Project[] = [
     problem: "Shipping customers struggle to pick the right product, packaging and price, and support teams answer the same questions repeatedly.",
     solution:
       "A guided questionnaire whose AI fills an editable, re-priced order form. Company rules (restricted goods, Åland, prohibited items) always route to a human specialist console with analytics.",
-    contribution: "Team hackathon build.", // TODO: describe your specific contribution
+    contribution: "Team project with the work divided evenly across the team.",
     stack: ["Next.js", "TypeScript", "Claude API", "Python"],
     links: { github: "https://github.com/msami936/Netlight-Mini-Hackathon" },
     visual: "nopea",
@@ -284,7 +287,7 @@ export const experience: Role[] = [
     title: "Master's Thesis Researcher — AI Agents for Software Engineering",
     company: "University of Helsinki · Empirical Software Engineering Group",
     type: "Research",
-    period: "Aug 2026 — Present",
+    period: "Aug 2026 — Dec 2026",
     summary: "Part of the group's ELFMo and Futures of Software Work initiatives.",
     bullets: [
       "Building and benchmarking multi-agent coding workflows comparing centralized and peer-to-peer coordination on SWE-bench Lite.",
@@ -362,7 +365,7 @@ export const research = {
     title: "Coordination architectures for multi-agent LLM coding systems",
     group: "Empirical Software Engineering Group, University of Helsinki",
     initiatives: ["ELFMo — Engineering Large Foundational Models for Enterprise Integration", "Futures of Software Work"],
-    status: "In progress · expected completion December 2026",
+    status: "Aug 2026 — December 2026",
     question:
       "When several LLM agents collaborate on a real software issue, does a central orchestrator or peer-to-peer coordination produce better outcomes, under equal compute?",
     method: [
@@ -387,13 +390,13 @@ export const hackathons = [
     event: "Junction 2026",
     project: "AimoAssist",
     detail: "Guarded AI ordering agent for Valio Aimo. 30/30 demo orders, 29/29 adversarial cases refused.",
-    href: "https://aimoassist.com",
+    href: undefined,
   },
   {
     event: "Netlight Hackathon",
     project: "Nopea",
     detail: "AI-guided parcel quotes with human hand-off for a shipping customer-service case.",
-    href: "https://github.com/msami936/Netlight-Mini-Hackathon",
+    href: undefined,
   },
   {
     event: "Kaggle · Intro to ML",
@@ -415,7 +418,7 @@ export const certifications = [
 export const community = [
   { role: "Student Ambassador", org: "University of Helsinki", body: "Representing the University of Helsinki to prospective students." },
   { role: "Student Tutor", org: "University of Helsinki", body: "Supporting incoming students as they start their studies in Helsinki." },
-  { role: "TEK Society", org: "Tekniikan akateemiset (TEK)", body: "Involved with TEK, the Finnish community for graduates in technology and engineering." },
+  { role: "TKO-äly Member", org: "TKO-äly ry", body: "Member of TKO-äly, the student organization for computer science students at the University of Helsinki." },
 ]
 
 export const nav = [

@@ -113,8 +113,9 @@
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
+  /* Native smooth anchors only when Lenis isn't driving the scroll */
   @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
+    html:not(.lenis) { scroll-behavior: smooth; }
   }
   body {
     background: var(--color-ink-950);
@@ -222,4 +223,34 @@
 html.menu-open,
 html.menu-open body {
   overflow: hidden;
+}
+
+/* ── Logo animation ───────────────────────────────────────────────────────── */
+@keyframes logo-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes logo-pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.logo-mark .logo-arc {
+  stroke-dasharray: 100;
+  animation: logo-draw 1s var(--ease-out-expo) 0.15s both;
+}
+.logo-mark .logo-core,
+.logo-mark .logo-sat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-pop 0.6s var(--ease-out-expo) both;
+}
+.logo-mark .logo-sat { animation-delay: 0.6s; }
+.logo-mark .logo-orbit {
+  transform-origin: 16px 16px;
+  transition: transform 900ms var(--ease-out-expo);
+}
+.logo:hover .logo-orbit,
+a:focus-visible .logo-orbit {
+  transform: rotate(180deg);
 }

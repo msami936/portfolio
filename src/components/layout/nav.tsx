@@ -5,6 +5,8 @@ import { ArrowDownToLine, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { nav, profile } from "@/content/site";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { Logo } from "@/components/ui/logo";
+import { ANCHOR_OFFSET, getLenis } from "@/components/layout/smooth-scroll";
 
 export function Nav() {
   const [active, setActive] = useState("home");
@@ -68,18 +70,22 @@ export function Nav() {
     if (!open) return;
     const root = document.documentElement;
     root.classList.add("menu-open");
+    const lenis = getLenis();
+    lenis?.stop();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     const btn = menuButton.current;
     return () => {
       root.classList.remove("menu-open");
+      lenis?.start();
       window.removeEventListener("keydown", onKey);
       const id = pendingTarget.current;
       pendingTarget.current = null;
       if (id) {
         const el = document.getElementById(id);
         requestAnimationFrame(() => {
-          el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          if (el && lenis) lenis.scrollTo(el, { offset: ANCHOR_OFFSET, duration: 1.4 });
+          else el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
           history.replaceState(null, "", `#${id}`);
         });
       } else {
@@ -103,11 +109,13 @@ export function Nav() {
               : "border-transparent bg-transparent"
           }`}
         >
-          <a href="#home" className="group flex items-center gap-2.5" aria-label={`${profile.name}, back to top`}>
-            <span className="grid size-8 place-items-center rounded-full border border-line-strong bg-ink-800 font-mono text-[0.68rem] font-medium tracking-wider text-paper transition-colors group-hover:border-ember/60">
-              {profile.initials}
+          <a href="#home" className="flex items-center rounded-full pr-2" aria-label={`${profile.name}, back to top`}>
+            <span className="lg:hidden">
+              <Logo id="logo-nav-sm" showName={false} />
             </span>
-            <span className="hidden whitespace-nowrap text-sm font-medium tracking-tight lg:inline">{profile.name}</span>
+            <span className="hidden lg:block">
+              <Logo id="logo-nav-lg" />
+            </span>
           </a>
 
           <ul className="hidden items-center gap-1 md:flex">
