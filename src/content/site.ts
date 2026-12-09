@@ -411,11 +411,12 @@ export const certifications = [
   { name: "MERN Stack: Full Stack Web Development", issuer: "Ideoversity", date: "Feb 2023" },
 ];
 
+// TODO: replace each `body` with a sentence about what you actually did in the role.
 export const community = [
-  { role: "Student Ambassador", org: "University of Helsinki", body: "Representing the university and its Master's programmes to prospective students." },
-  { role: "Student Tutor", org: "University of Helsinki", body: "Helping new students settle into their studies and university life." },
-  { role: "TEK Society", org: "Tekniikan akateemiset (TEK)", body: "Involved in Finland's community for academic engineers and technology professionals." },
-];
+  { role: "Student Ambassador", org: "University of Helsinki", body: "Representing the University of Helsinki to prospective students." },
+  { role: "Student Tutor", org: "University of Helsinki", body: "Supporting incoming students as they start their studies in Helsinki." },
+  { role: "TEK Society", org: "Tekniikan akateemiset (TEK)", body: "Involved with TEK, the Finnish community for graduates in technology and engineering." },
+]
 
 export const nav = [
   { id: "home", label: "Home" },
