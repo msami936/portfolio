@@ -32,7 +32,7 @@ export function Footer() {
         </a>
       </Container>
       <Container className="mt-8">
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper-mute/80">
+        <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper-mute">
           © {profile.name} · Built with Next.js, TypeScript, Tailwind CSS and Motion
         </p>
       </Container>

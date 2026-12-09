@@ -19,8 +19,8 @@ function Featured({ p, i }: { p: Project; i: number }) {
   return (
     <article aria-labelledby={`p-${p.slug}`} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
       <Reveal className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-        <SpotlightCard className="surface group relative aspect-[16/10] overflow-hidden rounded-[28px]">
-          <div className="absolute inset-0 p-3 transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.025] sm:p-6">
+        <SpotlightCard className="surface group relative aspect-[4/3] overflow-hidden rounded-[28px] sm:aspect-[16/10]">
+          <div className="absolute inset-0 px-1 pb-1 pt-10 transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.025] sm:p-6">
             <ProjectVisual kind={p.visual} />
           </div>
           <span className="absolute left-5 top-5 font-mono text-[0.68rem] tracking-[0.14em] text-paper-mute">

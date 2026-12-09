@@ -192,7 +192,8 @@ export function AgentGraph() {
         ctx.arc(x, y, 1.8 + hub * 1.5, 0, TAU);
         ctx.fill();
 
-        // Labels
+        // Labels (skipped on very small canvases to avoid collisions)
+        if (Math.min(w, h) < 340) continue;
         ctx.font = `500 10px ${mono}`;
         ctx.textAlign = "center";
         if (i === 0 && hub > 0.05) {
@@ -264,7 +265,7 @@ export function AgentGraph() {
       </div>
       <figcaption className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
         <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper-mute">
-          Fig. 01 — Coordination topologies under study
+          <span className="sm:hidden">Fig. 01 — Topologies</span><span className="hidden sm:inline">Fig. 01 — Coordination topologies under study</span>
         </span>
         <div className="flex rounded-full border border-line bg-ink-950/60 p-0.5" role="group" aria-label="Choose topology">
           {(["centralized", "p2p"] as const).map((t) => (

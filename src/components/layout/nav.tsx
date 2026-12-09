@@ -11,6 +11,14 @@ export function Nav() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const pendingTarget = useRef<string | null>(null);
+
+  // Mobile links: close the menu first (which unlocks scrolling), then scroll.
+  function navigateFromMenu(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+    e.preventDefault();
+    pendingTarget.current = id;
+    setOpen(false);
+  }
 
   // Glass background after leaving the top; hide on scroll down, reveal on scroll up.
   useEffect(() => {
@@ -53,18 +61,29 @@ export function Nav() {
     };
   }, []);
 
-  // Mobile menu: lock scroll, close on Escape, return focus.
+  // Mobile menu: lock scroll, close on Escape, then either scroll to the
+  // chosen section or return focus to the menu button.
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const root = document.documentElement;
+    root.classList.add("menu-open");
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     const btn = menuButton.current;
     return () => {
-      document.body.style.overflow = prev;
+      root.classList.remove("menu-open");
       window.removeEventListener("keydown", onKey);
-      btn?.focus();
+      const id = pendingTarget.current;
+      pendingTarget.current = null;
+      if (id) {
+        const el = document.getElementById(id);
+        requestAnimationFrame(() => {
+          el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          history.replaceState(null, "", `#${id}`);
+        });
+      } else {
+        btn?.focus({ preventScroll: true });
+      }
     };
   }, [open]);
 
@@ -157,7 +176,7 @@ export function Nav() {
                 >
                   <a
                     href={`#${item.id}`}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => navigateFromMenu(e, item.id)}
                     className="flex items-baseline justify-between rounded-2xl px-4 py-3.5 text-2xl tracking-tight text-paper hover:bg-white/[0.04]"
                   >
                     {item.label}

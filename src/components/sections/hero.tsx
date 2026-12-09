@@ -22,7 +22,7 @@ export function Hero() {
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <div className="rise flex flex-wrap items-center gap-2.5" style={d(80)}>
+            <div className="rise flex flex-wrap items-center gap-2.5" style={d(0)}>
               {profile.availability && (
                 <span className="inline-flex items-center gap-2 rounded-full border border-mint/25 bg-mint/[0.06] px-3 py-1.5 text-[0.78rem] text-mint">
                   <span className="relative size-1.5 rounded-full bg-mint animate-pulse-dot" aria-hidden />
@@ -39,18 +39,18 @@ export function Hero() {
               id="hero-title"
               className="mt-7 text-balance text-[clamp(2.5rem,5vw,4.35rem)] font-medium leading-[1] tracking-[-0.045em]"
             >
-              <span className="rise block" style={d(160)}>{words.lead}</span>
-              <span className="rise block" style={d(260)}>
+              <span className="rise block" style={d(60)}>{words.lead}</span>
+              <span className="rise block" style={d(130)}>
                 <span className="font-serif text-[1.1em] font-normal italic tracking-[-0.015em] text-ember-soft">{words.accent}</span>
               </span>
-              <span className="rise block text-paper-dim" style={d(360)}>{words.tail}</span>
+              <span className="rise block text-paper-dim" style={d(200)}>{words.tail}</span>
             </h1>
 
-            <p className="rise mt-8 max-w-xl text-pretty text-[1.075rem] leading-relaxed text-paper-dim" style={d(480)}>
+            <p className="rise mt-8 max-w-xl text-pretty text-[1.075rem] leading-relaxed text-paper-dim" style={d(280)}>
               {profile.summary}
             </p>
 
-            <ul className="rise mt-6 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-paper-mute" style={d(560)} aria-label="Roles I'm targeting">
+            <ul className="rise mt-6 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-paper-mute" style={d(340)} aria-label="Roles I'm targeting">
               {profile.roles.map((r, i) => (
                 <li key={r} className="flex items-center gap-4">
                   {i > 0 && <span className="size-1 rounded-full bg-line-strong" aria-hidden />}
@@ -59,7 +59,7 @@ export function Hero() {
               ))}
             </ul>
 
-            <div className="rise mt-10 flex flex-wrap items-center gap-3" style={d(640)}>
+            <div className="rise mt-10 flex flex-wrap items-center gap-3" style={d(400)}>
               <ButtonLink href="#projects" icon={<ArrowRight className="size-4" aria-hidden />}>
                 Explore my work
               </ButtonLink>
@@ -89,10 +89,10 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="fade-in lg:col-span-5" style={d(300)}>
+          <div className="fade-in lg:col-span-5" style={d(150)}>
             <div className="surface relative aspect-square w-full rounded-[28px] p-5 sm:p-6">
-              <div className="mb-2 flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper-mute">
-                <span>MSc thesis · illustrative</span>
+              <div className="mb-2 flex items-center justify-between gap-3 whitespace-nowrap font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper-mute">
+                <span>MSc thesis<span className="hidden sm:inline"> · illustrative</span></span>
                 <span className="text-paper-dim">SWE-bench Lite</span>
               </div>
               <div className="h-[calc(100%-1.75rem)]">
@@ -103,7 +103,7 @@ export function Hero() {
         </div>
 
         {/* 10-second scan: verified facts */}
-        <dl className="rise mt-20 grid grid-cols-2 border-y border-line sm:mt-24 lg:grid-cols-4" style={d(760)}>
+        <dl className="rise mt-20 grid grid-cols-2 border-y border-line sm:mt-24 lg:grid-cols-4" style={d(480)}>
           {highlights.map((h, i) => (
             <div
               key={h.label}

@@ -28,8 +28,8 @@
   --animate-pulse-dot: pulse-dot 2.4s var(--ease-out-expo) infinite;
 
   @keyframes rise {
-    from { opacity: 0; transform: translateY(0.6em); filter: blur(6px); }
-    to { opacity: 1; transform: none; filter: none; }
+    from { opacity: 0; transform: translateY(0.5em); }
+    to { opacity: 1; transform: none; }
   }
   @keyframes fade {
     from { opacity: 0; }
@@ -116,11 +116,11 @@
   /* CSS-only load reveal: content is in the HTML immediately (good for LCP)
      and animates without waiting for hydration. Stagger with --d. */
   .rise {
-    animation: rise 1s var(--ease-out-expo) both;
+    animation: rise 0.9s var(--ease-out-expo) both;
     animation-delay: calc(var(--d, 0) * 1ms);
   }
   .fade-in {
-    animation: fade 1.4s var(--ease-out-expo) both;
+    animation: fade 1.2s var(--ease-out-expo) both;
     animation-delay: calc(var(--d, 0) * 1ms);
   }
 
@@ -156,4 +156,9 @@
 }
 .svg-flow {
   animation: svg-flow 2.4s linear infinite;
+}
+
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
 }
