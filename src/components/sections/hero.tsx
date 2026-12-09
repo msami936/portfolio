@@ -15,8 +15,8 @@ export function Hero() {
       {/* Atmosphere */}
       <div aria-hidden className="fade-in pointer-events-none absolute inset-0 -z-10" style={d(0)}>
         <div className="grid-bg absolute inset-0" />
-        <div className="absolute -top-40 left-1/2 h-[640px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_138_76/0.13),transparent)] blur-2xl" />
-        <div className="absolute right-[-10%] top-[30%] h-[460px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgb(143_179_255/0.08),transparent)] blur-2xl" />
+        <div className="absolute -top-40 left-1/2 h-[640px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow-ember),transparent)] blur-2xl" />
+        <div className="absolute right-[-10%] top-[30%] h-[460px] w-[560px] rounded-full bg-[radial-gradient(closest-side,var(--glow-signal),transparent)] blur-2xl" />
       </div>
 
       <Container>
@@ -72,7 +72,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile (opens in a new tab)"
-                  className="grid size-11 place-items-center rounded-full text-paper-dim transition-colors hover:bg-white/[0.05] hover:text-paper"
+                  className="grid size-11 place-items-center rounded-full text-paper-dim transition-colors hover:bg-tint/[0.05] hover:text-paper"
                 >
                   <GithubIcon className="size-[18px]" />
                 </a>
@@ -81,7 +81,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile (opens in a new tab)"
-                  className="grid size-11 place-items-center rounded-full text-paper-dim transition-colors hover:bg-white/[0.05] hover:text-paper"
+                  className="grid size-11 place-items-center rounded-full text-paper-dim transition-colors hover:bg-tint/[0.05] hover:text-paper"
                 >
                   <LinkedinIcon className="size-[18px]" />
                 </a>

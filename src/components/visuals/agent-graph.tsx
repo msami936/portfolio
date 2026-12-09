@@ -41,6 +41,26 @@ function edges() {
   return [...map.values()];
 }
 
+/** Reads a theme colour token (hex) from CSS and returns "r,g,b". */
+function rgbVar(name: string, fallback: string) {
+  const hex = getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+  const h = hex.replace("#", "");
+  const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
+  return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+}
+
+function readPalette() {
+  return {
+    paper: rgbVar("--paper", "#eeece8"),
+    mute: rgbVar("--paper-mute", "#8a8883"),
+    node: rgbVar("--ink-900", "#0d0d10"),
+    ember: rgbVar("--ember", "#ff8a4c"),
+    emberSoft: rgbVar("--ember-soft", "#ffb48a"),
+    signal: rgbVar("--signal", "#8fb3ff"),
+    light: document.documentElement.dataset.theme === "light",
+  };
+}
+
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -70,6 +90,7 @@ export function AgentGraph() {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mono = getComputedStyle(canvas).getPropertyValue("--font-geist-mono").trim() || "ui-monospace, monospace";
+    let pal = readPalette();
     const { central, p2p } = layouts();
     const E = edges();
     const phases = Array.from({ length: N }, (_, i) => i * 1.7);
@@ -122,7 +143,7 @@ export function AgentGraph() {
       for (const r of [0.36, 0.74, 1.04]) {
         ctx.beginPath();
         ctx.setLineDash([2, 6]);
-        ctx.strokeStyle = `rgba(255,255,255,${0.05 - r * 0.02})`;
+        ctx.strokeStyle = `rgba(${pal.paper},${(pal.light ? 0.09 : 0.05) - r * 0.02})`;
         ctx.arc(w / 2, h / 2, s * r, 0, TAU);
         ctx.stroke();
       }
@@ -134,7 +155,7 @@ export function AgentGraph() {
         if (a < 0.02) return;
         const [x1, y1] = pos(e.a, m);
         const [x2, y2] = pos(e.b, m);
-        ctx.strokeStyle = `rgba(238,236,232,${0.16 * a})`;
+        ctx.strokeStyle = `rgba(${pal.paper},${(pal.light ? 0.2 : 0.16) * a})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(x1, y1);
@@ -155,7 +176,7 @@ export function AgentGraph() {
           const tt = ease(Math.min(1, p.t));
           const x = lerp(x1, x2, tt);
           const y = lerp(y1, y2, tt);
-          const col = p.hue === "ember" ? "255,138,76" : "143,179,255";
+          const col = p.hue === "ember" ? pal.ember : pal.signal;
           const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
           g.addColorStop(0, `rgba(${col},${0.9 * a})`);
           g.addColorStop(1, `rgba(${col},0)`);
@@ -173,21 +194,21 @@ export function AgentGraph() {
         const r = 5 + hub * 7;
         if (hub > 0.05) {
           const g = ctx.createRadialGradient(x, y, 0, x, y, 46);
-          g.addColorStop(0, `rgba(255,138,76,${0.28 * hub})`);
-          g.addColorStop(1, "rgba(255,138,76,0)");
+          g.addColorStop(0, `rgba(${pal.ember},${(pal.light ? 0.22 : 0.28) * hub})`);
+          g.addColorStop(1, `rgba(${pal.ember},0)`);
           ctx.fillStyle = g;
           ctx.beginPath();
           ctx.arc(x, y, 46, 0, TAU);
           ctx.fill();
         }
-        ctx.fillStyle = "#0d0d10";
-        ctx.strokeStyle = hub > 0.5 ? `rgba(255,138,76,${0.5 + hub * 0.5})` : "rgba(238,236,232,0.55)";
+        ctx.fillStyle = `rgb(${pal.node})`;
+        ctx.strokeStyle = hub > 0.5 ? `rgba(${pal.ember},${0.5 + hub * 0.5})` : `rgba(${pal.paper},${pal.light ? 0.5 : 0.55})`;
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.arc(x, y, r, 0, TAU);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = hub > 0.5 ? "#ff8a4c" : "rgba(238,236,232,0.85)";
+        ctx.fillStyle = hub > 0.5 ? `rgb(${pal.ember})` : `rgba(${pal.paper},0.85)`;
         ctx.beginPath();
         ctx.arc(x, y, 1.8 + hub * 1.5, 0, TAU);
         ctx.fill();
@@ -197,10 +218,10 @@ export function AgentGraph() {
         ctx.font = `500 10px ${mono}`;
         ctx.textAlign = "center";
         if (i === 0 && hub > 0.05) {
-          ctx.fillStyle = `rgba(255,180,138,${hub * 0.9})`;
+          ctx.fillStyle = `rgba(${pal.emberSoft},${hub * 0.9})`;
           ctx.fillText("ORCHESTRATOR", x, y + r + 16);
         } else {
-          ctx.fillStyle = "rgba(168,166,161,0.55)";
+          ctx.fillStyle = `rgba(${pal.mute},${pal.light ? 0.85 : 0.55})`;
           ctx.fillText(`A${String(i).padStart(2, "0")}`, x, y - r - 9);
         }
       }
@@ -231,6 +252,13 @@ export function AgentGraph() {
     });
     io.observe(canvas);
 
+    // Re-read colours when the theme changes.
+    const themeObserver = new MutationObserver(() => {
+      pal = readPalette();
+      if (reduce) draw(16);
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     // In reduced-motion mode, redraw only when the topology changes.
     let poll = 0;
     if (reduce) {
@@ -243,6 +271,7 @@ export function AgentGraph() {
       window.clearInterval(poll);
       ro.disconnect();
       io.disconnect();
+      themeObserver.disconnect();
     };
   }, []);
 
@@ -275,7 +304,7 @@ export function AgentGraph() {
               aria-pressed={topology === t}
               onClick={() => choose(t)}
               className={`rounded-full px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-wider transition-colors ${
-                topology === t ? "bg-white/[0.09] text-paper" : "text-paper-mute hover:text-paper"
+                topology === t ? "bg-tint/[0.09] text-paper" : "text-paper-mute hover:text-paper"
               }`}
             >
               {t === "centralized" ? "Centralized" : "Peer-to-peer"}

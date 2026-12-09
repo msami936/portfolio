@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowDownToLine, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { nav, profile } from "@/content/site";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export function Nav() {
   const [active, setActive] = useState("home");
@@ -98,7 +99,7 @@ export function Nav() {
           aria-label="Primary"
           className={`flex h-14 items-center justify-between rounded-full border pl-4 pr-2 transition-[background,border-color,box-shadow] duration-500 ${
             scrolled || open
-              ? "border-line bg-ink-900/75 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.8)] backdrop-blur-xl"
+              ? "border-line bg-ink-900/75 shadow-[var(--float-shadow)] backdrop-blur-xl"
               : "border-transparent bg-transparent"
           }`}
         >
@@ -106,7 +107,7 @@ export function Nav() {
             <span className="grid size-8 place-items-center rounded-full border border-line-strong bg-ink-800 font-mono text-[0.68rem] font-medium tracking-wider text-paper transition-colors group-hover:border-ember/60">
               {profile.initials}
             </span>
-            <span className="hidden text-sm font-medium tracking-tight sm:inline">{profile.name}</span>
+            <span className="hidden whitespace-nowrap text-sm font-medium tracking-tight lg:inline">{profile.name}</span>
           </a>
 
           <ul className="hidden items-center gap-1 md:flex">
@@ -122,7 +123,7 @@ export function Nav() {
                   {active === item.id && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]"
+                      className="absolute inset-0 -z-10 rounded-full bg-tint/[0.07]"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -133,10 +134,11 @@ export function Nav() {
           </ul>
 
           <div className="flex items-center gap-1.5">
+            <ThemeToggle />
             <a
               href={profile.resume}
               download
-              className="hidden h-10 items-center gap-2 rounded-full bg-paper px-4 text-[0.82rem] font-medium text-ink-950 transition-colors hover:bg-white sm:inline-flex"
+              className="hidden h-10 items-center gap-2 rounded-full bg-paper px-4 text-[0.82rem] font-medium text-ink-950 transition-colors hover:bg-paper-hover sm:inline-flex"
             >
               <ArrowDownToLine className="size-3.5" aria-hidden />
               Resume
@@ -177,7 +179,7 @@ export function Nav() {
                   <a
                     href={`#${item.id}`}
                     onClick={(e) => navigateFromMenu(e, item.id)}
-                    className="flex items-baseline justify-between rounded-2xl px-4 py-3.5 text-2xl tracking-tight text-paper hover:bg-white/[0.04]"
+                    className="flex items-baseline justify-between rounded-2xl px-4 py-3.5 text-2xl tracking-tight text-paper hover:bg-tint/[0.04]"
                   >
                     {item.label}
                     <span className="font-mono text-xs text-paper-mute">0{i + 1}</span>

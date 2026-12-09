@@ -27,12 +27,12 @@ export const profile = {
   roles: ["Software Engineer", "Full-Stack Engineer", "AI Engineer", "AI Research Engineer"],
   location: "Helsinki, Finland",
   // Shown as a live indicator in the hero. Set to null to hide.
-  availability: "Open to full-time roles from January 2027",
+  availability: "Open to full-time roles",
   email: "muhammad.sami@helsinki.fi", // TODO: swap for a personal professional email if preferred
   resume: "/resume.pdf", // TODO: add your CV as public/resume.pdf
   links: {
     github: "https://github.com/msami936",
-    linkedin: "https://www.linkedin.com/in/muhammad-sami-fullstack/",
+    linkedin: "https://www.linkedin.com/in/muhammad-sami-ai/",
   },
   // TODO (optional): add a profile photo at public/profile.jpg and set the path here.
   photo: null as string | null,

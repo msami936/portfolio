@@ -8,14 +8,14 @@ import { ContactForm } from "./contact-form";
 export function Contact() {
   const channels = [
     { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: <Mail className="size-4" aria-hidden />, external: false },
-    { label: "LinkedIn", value: "muhammad-sami-fullstack", href: profile.links.linkedin, icon: <LinkedinIcon className="size-4" />, external: true },
+    { label: "LinkedIn", value: "muhammad-sami-ai", href: profile.links.linkedin, icon: <LinkedinIcon className="size-4" />, external: true },
     { label: "GitHub", value: "msami936", href: profile.links.github, icon: <GithubIcon className="size-4" />, external: true },
     { label: "Resume", value: "Download PDF", href: profile.resume, icon: <ArrowDownToLine className="size-4" aria-hidden />, external: false, download: true },
   ];
 
   return (
     <Section id="contact" labelledBy="contact-title" className="overflow-hidden pb-16 sm:pb-20">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[600px] bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgb(255_138_76/0.12),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[600px] bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,var(--glow-ember),transparent)]" />
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">

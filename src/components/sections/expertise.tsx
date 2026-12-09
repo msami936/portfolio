@@ -65,7 +65,7 @@ export function Expertise() {
                         {g.skills.map((s) => (
                           <li
                             key={s}
-                            className="rounded-lg border border-line bg-white/[0.02] px-2.5 py-1.5 text-[0.8rem] text-paper-dim transition-colors duration-300 group-hover:border-line-strong group-hover:text-paper"
+                            className="rounded-lg border border-line bg-tint/[0.02] px-2.5 py-1.5 text-[0.8rem] text-paper-dim transition-colors duration-300 group-hover:border-line-strong group-hover:text-paper"
                           >
                             {s}
                           </li>

@@ -65,7 +65,7 @@ export function SectionHeader({
 
 export function Tag({ children, tone = "default" }: { children: ReactNode; tone?: "default" | "ember" }) {
   const tones = {
-    default: "border-line text-paper-dim bg-white/[0.02]",
+    default: "border-line text-paper-dim bg-tint/[0.02]",
     ember: "border-ember/30 text-ember-soft bg-ember/[0.06]",
   };
   return (

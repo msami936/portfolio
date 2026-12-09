@@ -1,25 +1,90 @@
 @import "tailwindcss";
 
 /* ── Design tokens ───────────────────────────────────────────────────────────
-   Palette: warm near-black "ink", soft off-white "paper" text, a single ember
-   accent used sparingly, and a cool signal blue reserved for data visuals.
+   Two themes share one set of semantic names:
+   • "ink"   = surfaces (near-black in dark, warm paper-white in light)
+   • "paper" = text (off-white in dark, near-black in light)
+   • "tint"  = the colour used for translucent overlays on top of surfaces
+   A single ember accent, a signal blue for data, and mint for status.
+   Theme is set on <html data-theme="dark|light"> before first paint.
    ─────────────────────────────────────────────────────────────────────────── */
-@theme {
-  --color-ink-950: #08080a;
-  --color-ink-900: #0d0d10;
-  --color-ink-850: #121216;
-  --color-ink-800: #17171c;
-  --color-ink-700: #222229;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.14);
-  --color-paper: #eeece8;
-  --color-paper-dim: #a8a6a1;
-  --color-paper-mute: #8a8883;
-  --color-ember: #ff8a4c;
-  --color-ember-soft: #ffb48a;
-  --color-signal: #8fb3ff;
-  --color-mint: #7ee0b8;
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink-950: #08080a;
+  --ink-900: #0d0d10;
+  --ink-850: #121216;
+  --ink-800: #17171c;
+  --ink-700: #222229;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --paper: #eeece8;
+  --paper-dim: #a8a6a1;
+  --paper-mute: #8a8883;
+  --paper-hover: #ffffff;
+  --tint: #ffffff;
+  --ember: #ff8a4c;
+  --ember-soft: #ffb48a;
+  --signal: #8fb3ff;
+  --mint: #7ee0b8;
 
+  --glow-ember: rgb(255 138 76 / 0.13);
+  --glow-signal: rgb(143 179 255 / 0.08);
+  --surface-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01));
+  --surface-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.4);
+  --float-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.8);
+  --cta-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 8px 30px -8px rgb(255 138 76 / 0.45);
+  --grain-opacity: 0.035;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ink-950: #f6f4ef;
+  --ink-900: #fcfbf8;
+  --ink-850: #f1eee8;
+  --ink-800: #ebe7e0;
+  --ink-700: #ddd8cf;
+  --line: rgb(28 24 18 / 0.09);
+  --line-strong: rgb(28 24 18 / 0.17);
+  --paper: #17161a;
+  --paper-dim: #47453f;
+  --paper-mute: #66635c;
+  --paper-hover: #000000;
+  --tint: #1c1812;
+  --ember: #b8471a;
+  --ember-soft: #b04317;
+  --signal: #2f5bd3;
+  --mint: #0b7550;
+
+  --glow-ember: rgb(255 138 76 / 0.16);
+  --glow-signal: rgb(47 91 211 / 0.07);
+  --surface-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0));
+  --surface-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(28 24 18 / 0.05), 0 12px 32px -18px rgb(28 24 18 / 0.18);
+  --float-shadow: 0 12px 40px -16px rgb(28 24 18 / 0.25);
+  --cta-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 10px 30px -10px rgb(184 71 26 / 0.45);
+  --grain-opacity: 0.03;
+}
+
+@theme inline {
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-850: var(--ink-850);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-paper-mute: var(--paper-mute);
+  --color-paper-hover: var(--paper-hover);
+  --color-tint: var(--tint);
+  --color-ember: var(--ember);
+  --color-ember-soft: var(--ember-soft);
+  --color-signal: var(--signal);
+  --color-mint: var(--mint);
+}
+
+@theme {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
@@ -36,15 +101,14 @@
     to { opacity: 1; }
   }
   @keyframes pulse-dot {
-    0% { box-shadow: 0 0 0 0 rgb(126 224 184 / 0.55); }
-    70% { box-shadow: 0 0 0 8px rgb(126 224 184 / 0); }
-    100% { box-shadow: 0 0 0 0 rgb(126 224 184 / 0); }
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mint) 55%, transparent); }
+    70% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--mint) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mint) 0%, transparent); }
   }
 }
 
 @layer base {
   html {
-    color-scheme: dark;
     background: var(--color-ink-950);
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
@@ -59,10 +123,11 @@
     font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 400ms var(--ease-out-expo), color 400ms var(--ease-out-expo);
   }
   ::selection {
-    background: rgb(255 138 76 / 0.35);
-    color: #fff;
+    background: color-mix(in srgb, var(--ember) 35%, transparent);
+    color: var(--paper);
   }
   :focus-visible {
     outline: 2px solid var(--color-ember);
@@ -83,13 +148,9 @@
 
   /* Subtle card surface with a top highlight to suggest depth */
   .surface {
-    background:
-      linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01)),
-      var(--color-ink-900);
+    background: var(--surface-sheen), var(--color-ink-900);
     border: 1px solid var(--color-line);
-    box-shadow:
-      inset 0 1px 0 0 rgb(255 255 255 / 0.04),
-      0 1px 2px rgb(0 0 0 / 0.4);
+    box-shadow: var(--surface-shadow);
   }
 
   /* Hover spotlight driven by --mx / --my set from JS */
@@ -107,7 +168,7 @@
     transition: opacity 400ms var(--ease-out-expo);
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgb(255 138 76 / 0.09),
+      color-mix(in srgb, var(--ember) 9%, transparent),
       transparent 60%
     );
   }
@@ -129,14 +190,14 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    opacity: 0.035;
+    opacity: var(--grain-opacity);
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in srgb, var(--tint) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--tint) 4%, transparent) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
   }

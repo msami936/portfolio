@@ -8,7 +8,7 @@ export function Research() {
   const t = research.thesis;
   return (
     <Section id="research" labelledBy="research-title" className="overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-40 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(143_179_255/0.07),transparent)] blur-2xl" />
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-40 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow-signal),transparent)] blur-2xl" />
       <Container>
         <SectionHeader
           index="05"

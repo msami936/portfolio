@@ -15,7 +15,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         <button
           type="button"
           onClick={reset}
-          className="mt-8 inline-flex h-11 items-center rounded-full bg-paper px-5 text-sm font-medium text-ink-950 hover:bg-white"
+          className="mt-8 inline-flex h-11 items-center rounded-full bg-paper px-5 text-sm font-medium text-ink-950 hover:bg-paper-hover"
         >
           Try again
         </button>

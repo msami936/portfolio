@@ -87,7 +87,7 @@ export function ContactForm() {
           </p>
           <button
             type="submit"
-            className="group inline-flex h-11 items-center gap-2 rounded-full bg-paper px-5 text-sm font-medium text-ink-950 transition-colors hover:bg-white"
+            className="group inline-flex h-11 items-center gap-2 rounded-full bg-paper px-5 text-sm font-medium text-ink-950 transition-colors hover:bg-paper-hover"
           >
             Compose email
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />

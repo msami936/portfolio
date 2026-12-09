@@ -6,17 +6,18 @@ import type { ReactNode } from "react";
  * each system works instead of showing stock screenshots. Pure SVG, server-rendered.
  */
 
+// Theme tokens: CSS variables resolve per theme inside the inline SVG.
 const C = {
-  line: "rgb(255 255 255 / 0.14)",
-  faint: "rgb(255 255 255 / 0.06)",
-  text: "#a8a6a1",
-  mute: "#6f6d69",
-  paper: "#eeece8",
-  ember: "#ff8a4c",
-  signal: "#8fb3ff",
-  mint: "#7ee0b8",
-  node: "#121216",
-};
+  line: "var(--line-strong)",
+  faint: "var(--line)",
+  text: "var(--paper-dim)",
+  mute: "var(--paper-mute)",
+  paper: "var(--paper)",
+  ember: "var(--ember)",
+  signal: "var(--signal)",
+  mint: "var(--mint)",
+  node: "var(--ink-900)",
+}
 
 function Box({ x, y, w, h, label, sub, tone = "default" }: { x: number; y: number; w: number; h: number; label: string; sub?: string; tone?: "default" | "ember" | "signal" | "mint" }) {
   const stroke = tone === "default" ? C.line : tone === "ember" ? C.ember : tone === "signal" ? C.signal : C.mint;
@@ -110,7 +111,7 @@ function Rag() {
       {/* HNSW layers drawn as skewed planes */}
       {layers.map((l, li) => (
         <g key={li}>
-          <path d={`M180 ${l.y} L420 ${l.y} L460 ${l.y + 34} L220 ${l.y + 34} Z`} fill="rgb(255 255 255 / 0.015)" stroke={C.line} />
+          <path d={`M180 ${l.y} L420 ${l.y} L460 ${l.y + 34} L220 ${l.y + 34} Z`} fill="var(--line)" fillOpacity={0.25} stroke={C.line} />
           {Array.from({ length: l.n }, (_, i) => {
             const t = (i + 0.5) / l.n;
             const x = 200 + t * 240;
@@ -284,7 +285,7 @@ export function SvgDefs() {
     <svg width="0" height="0" aria-hidden className="absolute">
         <defs>
           <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="1" fill="rgb(255 255 255 / 0.05)" />
+            <circle cx="1" cy="1" r="1" fill="var(--tint)" fillOpacity={0.06} />
           </pattern>
           <radialGradient id="glow-ember">
             <stop offset="0%" stopColor={C.ember} stopOpacity={0.35} />
