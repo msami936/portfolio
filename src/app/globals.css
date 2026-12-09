@@ -149,3 +149,11 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Marching-ants flow along SVG connectors */
+@keyframes svg-flow {
+  to { stroke-dashoffset: -40; }
+}
+.svg-flow {
+  animation: svg-flow 2.4s linear infinite;
+}
