@@ -14,7 +14,7 @@ function subscribe(onChange: () => void) {
 const getTheme = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
 /** Current theme, reactive to changes. `null` during server render. */
-export function useTheme(): Theme | null {
+function useTheme(): Theme | null {
   return useSyncExternalStore(subscribe, getTheme, () => null);
 }
 

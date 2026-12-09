@@ -114,6 +114,8 @@
   html {
     background: var(--color-ink-950);
     scroll-padding-top: 5.5rem;
+    /* Slide-in reveals start off to the side; never let them cause sideways scroll */
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
   }
   /* Native smooth anchors only when Lenis isn't driving the scroll */

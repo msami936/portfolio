@@ -22,7 +22,6 @@ export const site = {
 
 export const profile = {
   name: "Muhammad Sami",
-  initials: "MS",
   role: "Software Engineer",
   roles: ["Software Engineer", "Full-Stack Engineer", "AI Engineer", "AI Research Engineer"],
   location: "Helsinki, Finland",

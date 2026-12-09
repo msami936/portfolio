@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { nav, profile } from "@/content/site";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Logo } from "@/components/ui/logo";
-import { ANCHOR_OFFSET, getLenis } from "@/components/layout/smooth-scroll";
+import { ANCHOR_DURATION, getLenis } from "@/components/layout/smooth-scroll";
 
 export function Nav() {
   const [active, setActive] = useState("home");
@@ -29,8 +29,10 @@ export function Nav() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
-      setHidden(y > 480 && y > last + 4);
-      if (y < last - 4) setHidden(false);
+      // Only react to clear movement: smooth scrolling eases out in tiny steps
+      // that must not flip the nav back into view.
+      if (y <= 480 || y < last - 4) setHidden(false);
+      else if (y > last + 4) setHidden(true);
       last = y;
     };
     onScroll();
@@ -84,7 +86,7 @@ export function Nav() {
       if (id) {
         const el = document.getElementById(id);
         requestAnimationFrame(() => {
-          if (el && lenis) lenis.scrollTo(el, { offset: ANCHOR_OFFSET, duration: 1.4 });
+          if (el && lenis) lenis.scrollTo(el, { duration: ANCHOR_DURATION });
           else el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
           history.replaceState(null, "", `#${id}`);
         });
@@ -169,6 +171,18 @@ export function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
+            key="backdrop"
+            aria-hidden
+            onClick={() => setOpen(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-x-0 top-0 -z-10 h-dvh bg-ink-950/60 md:hidden"
+          />
+        )}
+        {open && (
+          <motion.div
+            key="menu"
             id="mobile-menu"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}

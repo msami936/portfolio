@@ -6,8 +6,8 @@ import { useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import "lenis/dist/lenis.css";
 
-/** Offset for in-page anchors so headings clear the floating nav. */
-export const ANCHOR_OFFSET = -88;
+/** Anchor scroll duration (s). The nav offset comes from CSS scroll-padding-top, which Lenis honours. */
+export const ANCHOR_DURATION = 1.4;
 
 // Module-level handle so components can reach Lenis without subscribing to it
 // (useLenis() re-renders its host and measurably delayed first paint).
@@ -33,7 +33,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         lerp: 0.085,
         smoothWheel: true,
         wheelMultiplier: 1,
-        anchors: { offset: ANCHOR_OFFSET, duration: 1.4 },
+        anchors: { duration: ANCHOR_DURATION },
       }}
     >
       {children}

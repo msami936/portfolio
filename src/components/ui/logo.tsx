@@ -20,11 +20,11 @@ function arc(fromDeg: number, toDeg: number) {
   return `M ${p(fromDeg)} A ${R} ${R} 0 ${large} 1 ${p(toDeg)}`;
 }
 
-/** Orbit geometry, shared with app/icon.svg and the OG image. */
-export const LOGO_ARCS = [arc(-160, -28), arc(28, 160)] as const;
-export const LOGO_SATELLITE = [C + R, C] as const; // sits in the right-hand gap
+/** Orbit geometry (the same paths are baked into app/icon.svg and the OG image). */
+const LOGO_ARCS = [arc(-160, -28), arc(28, 160)] as const;
+const LOGO_SATELLITE = [C + R, C] as const; // sits in the right-hand gap
 
-export function LogoMark({ className = "", title, id = "logo" }: { className?: string; title?: string; id?: string }) {
+function LogoMark({ className = "", title, id = "logo" }: { className?: string; title?: string; id?: string }) {
   // Gradient ids must be unique per instance: a gradient defined inside a
   // hidden (display:none) SVG does not paint when referenced elsewhere.
   const tile = `${id}-tile`;
